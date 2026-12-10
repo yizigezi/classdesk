@@ -1,0 +1,30 @@
+name: Build Avalonia
+
+on:
+  push:
+    branches:
+      - rewrite/avalonia
+  pull_request:
+    branches:
+      - rewrite/avalonia
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore ClassDesk.sln
+      - name: Build
+        run: dotnet build ClassDesk.sln --configuration Release --no-restore
