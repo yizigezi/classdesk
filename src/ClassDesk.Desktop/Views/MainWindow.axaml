@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ClassDesk.Views.MainWindow"
+        Title="ClassDesk"
+        Width="1200"
+        Height="760"
+        MinWidth="900"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*">
+    <Border Grid.Row="0" Padding="24,18"
+            Background="{DynamicResource SystemChromeLowColor}">
+      <StackPanel Spacing="4">
+        <TextBlock Text="ClassDesk" FontSize="24" FontWeight="SemiBold" />
+        <TextBlock Text="QuickClass Desktop Environment"
+                   Foreground="{DynamicResource SystemBaseMediumColor}" />
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="220,*">
+      <Border Grid.Column="0" Padding="16"
+              Background="{DynamicResource SystemChromeLowColor}">
+        <StackPanel Spacing="8">
+          <Button Content="工作台" HorizontalContentAlignment="Left" />
+          <Button Content="应用管理" HorizontalContentAlignment="Left" />
+          <Button Content="设备管理" HorizontalContentAlignment="Left" />
+          <Button Content="设置" HorizontalContentAlignment="Left" />
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="1" Padding="32">
+        <StackPanel Spacing="12" VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+          <TextBlock Text="Avalonia 重写环境已就绪"
+                     FontSize="26" FontWeight="SemiBold"
+                     HorizontalAlignment="Center" />
+          <TextBlock Text="接下来将从原版 ClassDesk 迁移核心服务与界面。"
+                     FontSize="14"
+                     Foreground="{DynamicResource SystemBaseMediumColor}"
+                     HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
